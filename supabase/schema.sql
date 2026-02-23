@@ -53,6 +53,21 @@ create table if not exists sets (
 create index if not exists sets_workout_exercise_idx on sets (workout_exercise_id);
 
 -- ---------------------------------------------------------------
+-- Row Level Security
+-- This is a single-user personal app with no auth, so we enable
+-- RLS (required by Supabase) but allow full access via policies.
+-- ---------------------------------------------------------------
+alter table exercises enable row level security;
+alter table workouts enable row level security;
+alter table workout_exercises enable row level security;
+alter table sets enable row level security;
+
+create policy "allow_all" on exercises for all using (true) with check (true);
+create policy "allow_all" on workouts for all using (true) with check (true);
+create policy "allow_all" on workout_exercises for all using (true) with check (true);
+create policy "allow_all" on sets for all using (true) with check (true);
+
+-- ---------------------------------------------------------------
 -- Seed data: common exercises
 -- ---------------------------------------------------------------
 insert into exercises (name, category, muscle_groups) values
